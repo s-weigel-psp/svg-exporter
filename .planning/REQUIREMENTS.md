@@ -172,13 +172,85 @@ Which phases cover which requirements. Populated by the roadmapper.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated by roadmapper) | — | Pending |
+| LOAD-01 | Phase 1 | Pending |
+| LOAD-02 | Phase 1 | Pending |
+| LOAD-03 | Phase 1 | Pending |
+| LOAD-04 | Phase 3 | Pending |
+| LOAD-05 | Phase 1 | Pending |
+| PREV-01 | Phase 1 | Pending |
+| PREV-02 | Phase 1 | Pending |
+| PREV-03 | Phase 1 | Pending |
+| PREV-04 | Phase 1 | Pending |
+| PREV-05 | Phase 3 | Pending |
+| PREV-06 | Phase 4 | Pending |
+| COLOR-01 | Phase 3 | Pending |
+| COLOR-02 | Phase 3 | Pending |
+| COLOR-03 | Phase 3 | Pending |
+| COLOR-04 | Phase 3 | Pending |
+| COLOR-05 | Phase 3 | Pending |
+| COLOR-06 | Phase 3 | Pending |
+| COLOR-07 | Phase 3 | Pending |
+| COLOR-08 | Phase 3 | Pending |
+| COLOR-09 | Phase 3 | Pending |
+| COLOR-10 | Phase 3 | Pending |
+| PERS-01 | Phase 3 | Pending |
+| PERS-02 | Phase 3 | Pending |
+| PERS-03 | Phase 3 | Pending |
+| PERS-04 | Phase 3 | Pending |
+| PERS-05 | Phase 3 | Pending |
+| DUR-01 | Phase 1 | Pending |
+| DUR-02 | Phase 1 | Pending |
+| DUR-03 | Phase 1 | Pending |
+| DUR-04 | Phase 3 | Pending |
+| DUR-05 | Phase 1 | Pending |
+| EXPO-01 | Phase 2 | Pending |
+| EXPO-02 | Phase 2 | Pending |
+| EXPO-03 | Phase 2 | Pending |
+| EXPO-04 | Phase 2 | Pending |
+| EXPO-05 | Phase 4 | Pending |
+| EXPO-06 | Phase 4 | Pending |
+| EXPO-07 | Phase 4 | Pending |
+| EXPO-08 | Phase 4 | Pending |
+| EXPO-09 | Phase 2 | Pending |
+| EXPO-10 | Phase 2 | Pending |
+| EXPO-11 | Phase 2 | Pending |
+| EXPO-12 | Phase 4 | Pending |
+| TIER-01 | Phase 5 | Pending |
+| TIER-02 | Phase 2 | Pending |
+| TIER-03 | Phase 2 | Pending |
+| TIER-04 | Phase 4 | Pending |
+| TIER-05 | Phase 4 | Pending |
+| RAST-01 | Phase 1 | Pending |
+| RAST-02 | Phase 1 | Pending |
+| RAST-03 | Phase 1 | Pending |
+| RAST-04 | Phase 1 | Pending |
+| PLAT-01 | Phase 5 | Pending |
+| PLAT-02 | Phase 3 | Pending |
+| PLAT-03 | Phase 3 | Pending |
+| PLAT-04 | Phase 5 | Pending |
+| PLAT-05 | Phase 6 | Pending |
+| PLAT-06 | Phase 5 | Pending |
+| PLAT-07 | Phase 6 | Pending |
+| PRIV-01 | Phase 6 | Pending |
+| PRIV-02 | Phase 6 | Pending |
+| PRIV-03 | Phase 6 | Pending |
+| PRIV-04 | Phase 6 | Pending |
+| PRIV-05 | Phase 6 | Pending |
+| UX-01 | Phase 1 | Pending |
+| UX-02 | Phase 2 | Pending |
+| UX-03 | Phase 1 | Pending |
+| UX-04 | Phase 4 | Pending |
+| UX-05 | Phase 4 | Pending |
+| UX-06 | Phase 4 | Pending |
+| UX-07 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 73 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 73 ⚠️ (expected pre-roadmap)
+- v1 requirements: 71 total (listed)
+- Mapped to phases: 71 (100%)
+- Unmapped: 0
+
+**Note:** Header previously reported 73 v1 requirements; the actual count of IDs in the list above is 71. All 71 listed requirements are mapped to phases with no duplicates and no orphans.
 
 ---
 *Requirements defined: 2026-04-20*
-*Last updated: 2026-04-20 after initial definition*
+*Last updated: 2026-04-20 after roadmap creation — traceability populated*
