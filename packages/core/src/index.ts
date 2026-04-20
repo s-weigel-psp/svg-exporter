@@ -1,2 +1,4 @@
-// Phase 1 exports — populated as modules are created in Plan 02
-export {};
+export * from './svg-parser.js';
+export * from './duration-detector.js';
+export * from './resource-inliner.js';
+export * from './raster-worker-message.js';
