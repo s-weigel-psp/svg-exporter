@@ -1,2 +1,10 @@
-// Phase 1 UI exports — populated in Plan 03
-export {};
+export * from './state/project-store.js';
+export * from './hooks/useSvgLoader.js';
+export * from './hooks/usePlayback.js';
+export * from './components/ErrorBoundary.js';
+export * from './components/ResourceWarningBanner.js';
+export * from './components/RightColumnStub.js';
+export * from './components/DropZone.js';
+export * from './components/Preview.js';
+export * from './components/Scrubber.js';
+export * from './components/PasteArea.js';
