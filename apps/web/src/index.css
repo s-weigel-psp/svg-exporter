@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* Cross-workspace Tailwind v4 source scanning — covers packages/ui components */
+@source "../../packages/ui/src";
+@source "../../packages/core/src";
