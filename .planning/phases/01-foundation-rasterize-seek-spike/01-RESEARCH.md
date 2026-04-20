@@ -830,22 +830,22 @@ const clean = DOMPurify.sanitize(rawMarkup, {
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Tailwind v4 cross-workspace scanning**
+1. **Tailwind v4 cross-workspace scanning** — RESOLVED
    - What we know: Tailwind v4 auto-scans by default; `@tailwindcss/vite` is the plugin
    - What's unclear: Whether auto-scan covers files in sibling `packages/ui/src/` when the Vite config is in `apps/web/`
-   - Recommendation: Add `@source "../../packages/ui/src"` in `apps/web/src/index.css` as a precaution; remove if scan works automatically
+   - Resolution: `@source "../../packages/ui/src"` added in `apps/web/src/index.css` (Plan 04, Task 1). This is explicit and safe regardless of auto-scan behaviour.
 
-2. **SMIL `pauseAnimations` in hidden containers**
+2. **SMIL `pauseAnimations` in hidden containers** — RESOLVED
    - What we know: SMIL requires the SVG to be in the document for `setCurrentTime` to work; the SVG host is `visibility: hidden`
    - What's unclear: Whether `visibility: hidden` sufficiently activates the SMIL engine across all browsers (display:none definitely does not)
-   - Recommendation: Test during fixture validation; use `opacity: 0; position: absolute; pointer-events: none` as a safe alternative if `visibility: hidden` causes issues in any browser
+   - Resolution: Moot — the Option B mounting strategy (adopted in Plan 03) places `svgEl` directly in the visible Preview container via `useEffect`. There is no hidden host div. SMIL activates as soon as the element enters the live document.
 
-3. **TypeScript 5.2.2 + pnpm workspace package resolution**
+3. **TypeScript 5.2.2 + pnpm workspace package resolution** — RESOLVED
    - What we know: `"moduleResolution": "bundler"` handles ESM correctly; pnpm uses symlinks for workspace packages
    - What's unclear: Whether TS project references require explicit `references` entries in every tsconfig or whether `paths` aliases suffice in a Vite-only build
-   - Recommendation: Use both `paths` aliases (for IDE intellisense) and Vite's `resolve.alias` (for build); skip full TS project references unless incremental compilation is needed
+   - Resolution: Using Vite's `resolve.alias` in `apps/web/vite.config.ts` for build-time resolution (Plan 04, Task 1). Full TS project references skipped — Vite handles module resolution at build time; `tsc --noEmit` type-checks each package independently.
 
 ---
 

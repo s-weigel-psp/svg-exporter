@@ -2,8 +2,8 @@
 phase: 1
 slug: foundation-rasterize-seek-spike
 status: draft
-nyquist_compliant: false
-wave_0_complete: false
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-04-20
 ---
 
@@ -38,10 +38,10 @@ created: 2026-04-20
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 1-xx-01 | 01 | 1 | LOAD-01,02,03 | — | SVG bytes never leave client | unit | `pnpm -r test --run` | ❌ W0 | ⬜ pending |
-| 1-xx-02 | 01 | 1 | RAST-01,02,03,04 | — | No external resource fetch at rasterize | unit | `pnpm -r test --run` | ❌ W0 | ⬜ pending |
-| 1-xx-03 | 01 | 1 | DUR-01,02,03,05 | — | Duration fallback within time budget | unit | `pnpm -r test --run` | ❌ W0 | ⬜ pending |
-| 1-xx-04 | 01 | 1 | PREV-01,02,03,04 | — | N/A (UI rendering) | manual | — | ❌ W0 | ⬜ pending |
+| 1-xx-01 | 01 | 1 | LOAD-01,02,03 | — | SVG bytes never leave client | unit | `pnpm -r test --run` | ✅ W0 | ⬜ pending |
+| 1-xx-02 | 01 | 1 | RAST-01,02,03,04 | — | No external resource fetch at rasterize | unit | `pnpm -r test --run` | ✅ W0 | ⬜ pending |
+| 1-xx-03 | 01 | 1 | DUR-01,02,03,05 | — | Duration fallback within time budget | unit | `pnpm -r test --run` | ✅ W0 | ⬜ pending |
+| 1-xx-04 | 01 | 1 | PREV-01,02,03,04 | — | N/A (UI rendering) | manual | — | ✅ W0 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -49,10 +49,10 @@ created: 2026-04-20
 
 ## Wave 0 Requirements
 
-- [ ] `packages/core/src/__tests__/svg-parser.test.ts` — stubs for LOAD-01, LOAD-02, LOAD-03
-- [ ] `packages/core/src/__tests__/duration-detector.test.ts` — stubs for DUR-01, DUR-02, DUR-03, DUR-05
-- [ ] `packages/core/src/__tests__/resource-inliner.test.ts` — stubs for RAST-01, RAST-04
-- [ ] `vitest` install in root + packages — if no framework detected
+- [x] `packages/core/src/__tests__/svg-parser.test.ts` — stubs for LOAD-01, LOAD-02, LOAD-03 (Plan 01-01 Task 2)
+- [x] `packages/core/src/__tests__/duration-detector.test.ts` — stubs for DUR-01, DUR-02, DUR-03, DUR-05 (Plan 01-01 Task 2)
+- [x] `packages/core/src/__tests__/resource-inliner.test.ts` — stubs for RAST-01, RAST-04 (Plan 01-01 Task 2)
+- [x] `vitest` install in packages/core — `packages/core/vitest.config.ts` created in Plan 01-01 Task 2
 
 ---
 
@@ -69,11 +69,11 @@ created: 2026-04-20
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 15s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 15s
+- [x] `nyquist_compliant: true` set in frontmatter
 
 **Approval:** pending
