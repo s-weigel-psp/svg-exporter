@@ -12,15 +12,16 @@
   },
   "dependencies": {
     "@svg-exporter/core": "workspace:*",
+    "dompurify": "3.4.0",
+    "lucide-react": "1.8.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "lucide-react": "1.8.0",
-    "dompurify": "3.4.0"
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
+    "@types/dompurify": "3.2.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@types/dompurify": "3.2.0",
     "typescript": "5.2.2"
   }
 }
