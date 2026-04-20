@@ -33,7 +33,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. For a compound SMIL SVG (e.g. 2s + 3s + 4s indefinite animations), the auto-detected export duration is shown in the UI and resolves to 12s; for pathological durations the app falls back safely to `longest dur + begin` within a time budget
   4. For any frame time `t`, two consecutive rasterizations produce pixel-identical canvas output on Chrome, Firefox, and Safari; SVGs referencing external images, fonts, or `<use>` targets either inline cleanly before rasterization or surface a specific warning
   5. Repository is a pnpm monorepo with `apps/web`, `packages/core`, `packages/ui` scaffolded; `core/svg-parser`, `core/duration-detector` (LCM + time-box), and `core/resource-inliner` are unit-tested in Node
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 
 ### Phase 2: Encoder Spike + Wasm MVP Export
 **Goal**: Prove the encoder half end-to-end. Ship single-threaded `@ffmpeg/core` browser-based MP4 and GIF export from frames produced by Phase 1's rasterization pipeline, with progress reporting, cancellation, and all the codec-correctness constraints (yuv420p, faststart, even dims, two-pass palette) baked in as non-negotiable defaults. Finalize the `Encoder` interface once both MP4 and GIF paths exist.
@@ -45,7 +51,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User sees live export progress (percent, current frame, estimated time remaining) and a loading state for the first-ever ffmpeg.wasm core download; the user can cancel mid-export without the app entering a broken state
   4. On a host with `crossOriginIsolated === true`, the app opportunistically loads `@ffmpeg/core-mt` for 2-4× encode speed and falls back silently to the ST core otherwise
   5. Resolution presets (native / 720p / 1080p / 4K) and framerate control (24/30/60 preset + free numeric, 30fps default) all produce correctly-sized, aspect-preserving outputs; the ffmpeg worker is terminated between exports so memory does not grow monotonically
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 
 ### Phase 3: Platform Adapter + Color Customization + Persistence
 **Goal**: With rasterization and encoding proven, design the `PlatformAdapter` interface against real usage (not speculation) and ship the product's single biggest differentiator: token-aware color customization. Persistence is routed through the adapter, not direct localStorage, so Tauri can swap in its native store later without touching callers.
@@ -57,7 +69,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Closing and reopening the same SVG (by content) restores all prior customizations automatically via hash-keyed persistence; reset-to-originals works; localStorage quota is handled gracefully with user feedback
   4. User can override the auto-detected export duration (explicit seconds or "loop N times") and the recent-files list shows prior opens; both are routed through the `PlatformAdapter` interface
   5. No component imports `@tauri-apps/*` packages directly; platform-specific code lives only in `packages/adapter` behind the runtime-selected interface
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 **UI hint**: yes
 
 ### Phase 4: Export UX Surface + Tier-3 Fallback + Accessibility
@@ -70,7 +88,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. When both ffmpeg paths fail, the user is offered "Download customized SVG" — a serialized SVG with color edits baked into the markup so it re-opens with the new colors as its defaults; the active encoding tier is shown in a subtle UI hint before every export
   4. The entire app (scrubber, color pickers, filename segments, export controls) is keyboard-operable with visible focus, meets WCAG 2.1 AA contrast for chrome, respects `prefers-reduced-motion` (preview does not auto-play), and works correctly at viewport widths >= 1024px
   5. Every error path (invalid SVG, unsupported animation type, export failure, encoder unavailable) surfaces an actionable message and leaves the app in a usable state
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 **UI hint**: yes
 
 ### Phase 5: Tauri Desktop + Tier-1 Native ffmpeg
@@ -82,7 +106,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. On a desktop with system `ffmpeg` on PATH, the app detects it, uses it for export (tier 1), and streams stderr-derived progress to the UI; when absent, the app falls back silently to the same ffmpeg.wasm path the web build uses
   3. Signed, notarized installers exist for macOS (.dmg), Windows (.msi or .exe), and Linux (.AppImage and .deb); each has been smoke-tested on a clean VM of its target OS
   4. The capability JSON scopes `shell:allow-execute` to `ffmpeg` only with `args: true`; the Linux packaging metadata declares `webkit2gtk-4.1` as a runtime dependency with per-distro package names documented in the README
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 
 ### Phase 6: Deployment, Privacy Review, Launch Hardening
 **Goal**: Pre-launch hardening as an explicit phase, not a scatter of TODOs. The privacy review is a hard gate because the product's entire positioning ("your SVG never leaves your machine") rests on it. Cross-host the web build to Cloudflare Pages / Netlify / Vercel with COOP/COEP, self-host every asset, and walk the "Looks Done But Isn't" checklist end-to-end.
@@ -93,7 +123,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. DevTools Network inspection on first load shows zero third-party requests — no CDN fonts, no analytics, no error-reporting SDKs; all JavaScript, wasm, and font assets are served from the app's own origin; a strict CSP with no wildcards is in place on both web and Tauri builds
   3. A dedicated `/privacy` page documents the privacy posture, and a signed-off privacy-review checklist (DevTools Network audit, CSP review, asset-origin audit, no SVG content in any telemetry or error payload) is completed and archived in the repo
   4. Both web and desktop builds are reproducible via documented build commands in the README; a CI pipeline produces each artifact from a clean checkout
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 
 ## Progress
 
