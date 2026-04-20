@@ -1,0 +1,26 @@
+{
+  "name": "@svg-exporter/ui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@svg-exporter/core": "workspace:*",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "lucide-react": "1.8.0",
+    "dompurify": "3.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/dompurify": "3.2.0",
+    "typescript": "5.2.2"
+  }
+}
