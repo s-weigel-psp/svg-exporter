@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">
+  <rect id="r1" x="0" y="25" width="50" height="50" fill="#9b59b6">
+    <animate id="anim1" attributeName="x" from="0" to="150" dur="2s" fill="freeze"/>
+  </rect>
+  <rect id="r2" x="150" y="25" width="50" height="50" fill="#1abc9c">
+    <animate attributeName="opacity" from="1" to="0" dur="1.5s" begin="anim1.end" fill="freeze"/>
+  </rect>
+</svg>
