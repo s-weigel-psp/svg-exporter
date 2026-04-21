@@ -39,9 +39,13 @@ export function usePlayback(svgEl: SVGSVGElement | null, duration: number): UseP
 
   const play = useCallback(() => {
     if (!svgEl) return;
+    if (svgEl.getCurrentTime() >= duration) {
+      svgEl.setCurrentTime(0);
+      setCurrentTime(0);
+    }
     svgEl.unpauseAnimations();
     setIsPlaying(true);
-  }, [svgEl]);
+  }, [svgEl, duration]);
 
   const pause = useCallback(() => {
     if (!svgEl) return;
