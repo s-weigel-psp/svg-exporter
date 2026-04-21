@@ -54,10 +54,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [ ] 02-01-PLAN.md — packages/pipeline init, ffmpeg deps install, public/ wasm assets, Wave 0 test stubs
+- [ ] 02-02-PLAN.md — packages/pipeline implementation: encoder-interface, resolution, ffmpeg-flags, core-loader, FfmpegWasmEncoder, recordAnimation
+- [ ] 02-03-PLAN.md — packages/ui: export-store (Zustand), useExport hook (full lifecycle orchestration)
+- [ ] 02-04-PLAN.md — ExportPanel component, App.tsx wiring, human verification checkpoint
 
 ### Phase 3: Platform Adapter + Color Customization + Persistence
 **Goal**: With rasterization and encoding proven, design the `PlatformAdapter` interface against real usage (not speculation) and ship the product's single biggest differentiator: token-aware color customization. Persistence is routed through the adapter, not direct localStorage, so Tauri can swap in its native store later without touching callers.
@@ -72,10 +72,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [ ] 03-01-PLAN.md — (to be planned)
+- [ ] 03-02-PLAN.md — (to be planned)
+- [ ] 03-03-PLAN.md — (to be planned)
+- [ ] 03-04-PLAN.md — (to be planned)
 **UI hint**: yes
 
 ### Phase 4: Export UX Surface + Tier-3 Fallback + Accessibility
@@ -91,10 +91,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [ ] 04-01-PLAN.md — (to be planned)
+- [ ] 04-02-PLAN.md — (to be planned)
+- [ ] 04-03-PLAN.md — (to be planned)
+- [ ] 04-04-PLAN.md — (to be planned)
 **UI hint**: yes
 
 ### Phase 5: Tauri Desktop + Tier-1 Native ffmpeg
@@ -109,10 +109,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [ ] 05-01-PLAN.md — (to be planned)
+- [ ] 05-02-PLAN.md — (to be planned)
+- [ ] 05-03-PLAN.md — (to be planned)
+- [ ] 05-04-PLAN.md — (to be planned)
 
 ### Phase 6: Deployment, Privacy Review, Launch Hardening
 **Goal**: Pre-launch hardening as an explicit phase, not a scatter of TODOs. The privacy review is a hard gate because the product's entire positioning ("your SVG never leaves your machine") rests on it. Cross-host the web build to Cloudflare Pages / Netlify / Vercel with COOP/COEP, self-host every asset, and walk the "Looks Done But Isn't" checklist end-to-end.
@@ -126,10 +126,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [ ] 06-01-PLAN.md — (to be planned)
+- [ ] 06-02-PLAN.md — (to be planned)
+- [ ] 06-03-PLAN.md — (to be planned)
+- [ ] 06-04-PLAN.md — (to be planned)
 
 ## Progress
 
@@ -138,8 +138,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Rasterize-Seek Spike | 0/TBD | Not started | - |
-| 2. Encoder Spike + Wasm MVP Export | 0/TBD | Not started | - |
+| 1. Foundation + Rasterize-Seek Spike | 4/4 | Complete | 2026-04-20 |
+| 2. Encoder Spike + Wasm MVP Export | 0/4 | Not started | - |
 | 3. Platform Adapter + Color Customization + Persistence | 0/TBD | Not started | - |
 | 4. Export UX Surface + Tier-3 Fallback + Accessibility | 0/TBD | Not started | - |
 | 5. Tauri Desktop + Tier-1 Native ffmpeg | 0/TBD | Not started | - |
