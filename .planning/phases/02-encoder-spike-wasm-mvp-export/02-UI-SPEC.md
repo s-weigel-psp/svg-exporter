@@ -52,10 +52,12 @@ Exceptions:
 
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
-| Body | 14px (`text-sm`) | 400 (`font-normal`) | 1.5 | Panel row labels, help text, stub labels |
+| Body | 14px (`text-sm`) | 500 (`font-medium`) | 1.5 | Panel row labels, help text, stub labels |
 | Label | 12px (`text-xs`) | 500 (`font-medium`) | 1.4 | Progress percent readout, frame counter, ETA, time labels |
 | Heading | 16px (`text-base`) | 600 (`font-semibold`) | 1.3 | Panel section title ("Export"), error headings |
 | Display | not used in Phase 2 | — | — | — |
+
+Body and Label are differentiated by size alone (both use `font-medium`). Maximum 2 weights in use: `font-medium` (500) and `font-semibold` (600).
 
 Source: established in Phase 1 (`RightColumnStub` uses `text-sm font-medium`, `text-xs`; `DropZone` error uses `text-base font-semibold`).
 
@@ -109,7 +111,7 @@ Panel sections (top to bottom):
 │ Background  ░░ — Phase 4│  ← StubRow (greyed-out)
 │ Encoder tier — Phase 4  │  ← StubRow (greyed-out)
 ├─────────────────────────┤
-│ [      Export      ]    │  ← ExportButton (or LoadingState / ProgressState)
+│ [   Export Video   ]    │  ← ExportButton (or LoadingState / ProgressState)
 └─────────────────────────┘
 ```
 
@@ -167,7 +169,7 @@ The primary CTA. Full-width, bottom of panel.
 
 - Resting: `w-full py-3 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900`
 - Disabled (no SVG loaded, or export in progress): `opacity-50 cursor-not-allowed`
-- Label: "Export" (see Copywriting Contract)
+- Label: "Export Video" (see Copywriting Contract)
 
 ### WasmLoadingState
 
@@ -226,7 +228,7 @@ Divider between the settings block and the filename block: `border-t border-gray
 
 | Element | Copy |
 |---------|------|
-| Primary CTA | "Export" |
+| Primary CTA | "Export Video" |
 | Wasm loading heading | "Loading encoder — first time only" |
 | Cancel button | "Cancel export" |
 | Cancel in-progress | "Cancelling…" |
@@ -246,7 +248,7 @@ Divider between the settings block and the filename block: `border-t border-gray
 | Frame rate presets | "24 fps", "30 fps", "60 fps", "Custom" |
 
 Destructive actions in Phase 2:
-- "Cancel export" — no confirmation dialog. Single click cancels. The action is easily recovered from (just click Export again). Rationale: a confirmation dialog during an in-progress encode adds unnecessary friction; the state is not permanently destructive.
+- "Cancel export" — no confirmation dialog. Single click cancels. The action is easily recovered from (just click Export Video again). Rationale: a confirmation dialog during an in-progress encode adds unnecessary friction; the state is not permanently destructive.
 
 ---
 
