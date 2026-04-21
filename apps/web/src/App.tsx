@@ -5,7 +5,7 @@ import {
   Preview,
   Scrubber,
   ResourceWarningBanner,
-  RightColumnStub,
+  ExportPanel,
   PasteArea,
   ErrorBoundary,
 } from '@svg-exporter/ui';
@@ -45,9 +45,9 @@ export default function App() {
         </ErrorBoundary>
       </main>
 
-      {/* Right column: controls stub (Phase 3 populates) */}
-      <aside className="w-80 border-l border-gray-800 p-6 flex flex-col bg-gray-900">
-        <RightColumnStub />
+      {/* Right column: export controls */}
+      <aside className="w-80 border-l border-gray-800 flex flex-col bg-gray-900">
+        <ExportPanel />
       </aside>
     </div>
   );
