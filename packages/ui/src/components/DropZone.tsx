@@ -120,6 +120,7 @@ export function DropZone({ onLoad, children }: DropZoneProps) {
           >
             Try another file
           </button>
+          {children}
         </div>
       ) : (
         <div className="flex flex-col items-center text-center">
