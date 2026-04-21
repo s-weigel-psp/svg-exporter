@@ -128,13 +128,15 @@ pending: 0
   reason: "User reported: pasting new/corrected SVG markup into the paste area does not recover from the error state — only 'Try another file' button works"
   severity: major
   test: 6
-  artifacts: []
-  missing: []
+  root_cause: "PasteArea is passed as children to DropZone, but DropZone only renders {children} in the non-error branch — when state is 'error', PasteArea is unmounted entirely and cannot receive input"
+  artifacts: [packages/ui/src/components/DropZone.tsx]
+  fix: "Add {children} to the DropZone error branch (below the 'Try another file' button), or lift PasteArea out of DropZone in App.tsx so it renders independently of error state"
 
 - truth: "After autoplay loops, the scrubber time readout stays within 0..duration and the playback loop wraps at the duration boundary"
   status: failed
   reason: "User reported: after multiple autoplay loops SMIL time accumulates past duration; readout shows e.g. '4.2s / 2.0s'. rAF loop does not wrap currentTime % duration or stop at boundary."
   severity: major
   test: 7
+  root_cause: "play() calls svgEl.unpauseAnimations() without resetting the clock — if clock is at/past duration from a previous loop, getCurrentTime() immediately returns ≥ duration on the first tick and the rAF loop stops without advancing"
   artifacts: [packages/ui/src/hooks/usePlayback.ts]
-  missing: ["currentTime mod-wrap or boundary-stop logic in rAF loop"]
+  fix: "In play(), check if svgEl.getCurrentTime() >= duration and reset to 0 before unpauseAnimations(); add duration to useCallback deps"
