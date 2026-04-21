@@ -36,10 +36,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
-- [ ] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
-- [ ] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
-- [ ] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
+- [x] 01-01-PLAN.md — Monorepo scaffold, pnpm workspaces, Vitest config, Wave 0 test stubs, SMIL fixtures
+- [x] 01-02-PLAN.md — packages/core implementation: svg-parser, duration-detector, resource-inliner, rasterize contract, worker message types
+- [x] 01-03-PLAN.md — packages/ui: Zustand store, useSvgLoader, usePlayback, all React components
+- [x] 01-04-PLAN.md — apps/web integration, Vite config, App shell, human verification checkpoint
 
 ### Phase 2: Encoder Spike + Wasm MVP Export
 **Goal**: Prove the encoder half end-to-end. Ship single-threaded `@ffmpeg/core` browser-based MP4 and GIF export from frames produced by Phase 1's rasterization pipeline, with progress reporting, cancellation, and all the codec-correctness constraints (yuv420p, faststart, even dims, two-pass palette) baked in as non-negotiable defaults. Finalize the `Encoder` interface once both MP4 and GIF paths exist.
