@@ -8,3 +8,4 @@ export * from './components/DropZone.js';
 export * from './components/Preview.js';
 export * from './components/Scrubber.js';
 export * from './components/PasteArea.js';
+export { ExportPanel } from './components/ExportPanel.js';
