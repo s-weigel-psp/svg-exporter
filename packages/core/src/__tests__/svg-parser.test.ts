@@ -37,4 +37,37 @@ describe('parseSvg', () => {
     if (!result.ok) return;
     expect(result.svgEl.querySelector('script')).toBeNull();
   });
+
+  it('preserves SMIL <animate> tags and SMIL attrs after DOMPurify sanitization (RAST-01)', () => {
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="20">
+      <animate attributeName="r" from="20" to="40"
+               dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`;
+    const result = parseSvg(markup);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const anim = result.svgEl.querySelector('animate');
+    expect(anim).not.toBeNull();
+    expect(anim?.getAttribute('from')).toBe('20');
+    expect(anim?.getAttribute('to')).toBe('40');
+    expect(anim?.getAttribute('dur')).toBe('2s');
+    expect(anim?.getAttribute('repeatCount')).toBe('indefinite');
+  });
+
+  it('preserves <set> tag and calcMode attr after DOMPurify sanitization', () => {
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100">
+      <set attributeName="opacity" to="0.5" calcMode="discrete"/>
+    </rect>
+  </svg>`;
+    const result = parseSvg(markup);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const set = result.svgEl.querySelector('set');
+    expect(set).not.toBeNull();
+    expect(set?.getAttribute('calcMode')).toBe('discrete');
+    expect(set?.getAttribute('to')).toBe('0.5');
+  });
 });
