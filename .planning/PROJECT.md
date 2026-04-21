@@ -14,7 +14,21 @@ A user can drop an animated SVG into the app, tweak its colors, and walk away wi
 
 <!-- Shipped and confirmed valuable. -->
 
-(None yet — ship to validate)
+**Input & file handling (Phase 1)**
+- [x] User can load an SVG via drag-and-drop anywhere in the app — Validated in Phase 01
+- [x] User can load an SVG via a file picker button — Validated in Phase 01
+- [x] User can paste raw SVG markup into a textarea — Validated in Phase 01
+
+**Preview (Phase 1)**
+- [x] Animation preview renders with aspect-preserving sizing — Validated in Phase 01
+- [x] Preview has a full timeline scrubber + play/pause — Validated in Phase 01
+
+**Export — duration detection (Phase 1)**
+- [x] Compute duration via LCM of indefinite-repeat SMIL durations — Validated in Phase 01
+- [x] Timeout fallback to longest dur+begin — Validated in Phase 01
+
+**Rasterization (Phase 1 — Existential Gate)**
+- [x] Frame-accurate SMIL seek: pauseAnimations → setCurrentTime → rAF → rasterize — Validated in Phase 01 (Chrome confirmed; Firefox/Safari pending human cross-browser test)
 
 ### Active
 
@@ -134,4 +148,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-20 after initialization*
+*Last updated: 2026-04-21 after Phase 01 completion*
