@@ -110,6 +110,9 @@ importers:
       '@svg-exporter/core':
         specifier: workspace:*
         version: link:../core
+      '@svg-exporter/pipeline':
+        specifier: workspace:*
+        version: link:../pipeline
       dompurify:
         specifier: 3.4.0
         version: 3.4.0
@@ -138,6 +141,9 @@ importers:
       typescript:
         specifier: 5.2.2
         version: 5.2.2
+      vitest:
+        specifier: 4.1.4
+        version: 4.1.4(@types/node@25.6.0)(@vitest/ui@4.1.4)(jsdom@29.0.2)(vite@8.0.9(@types/node@25.6.0)(jiti@2.6.1))
 
 packages:
 
