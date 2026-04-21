@@ -17,6 +17,7 @@ export default defineConfig({
     alias: {
       '@svg-exporter/core': new URL('../../packages/core/src/index.ts', import.meta.url).pathname,
       '@svg-exporter/ui': new URL('../../packages/ui/src/index.ts', import.meta.url).pathname,
+      '@svg-exporter/pipeline': new URL('../../packages/pipeline/src/index.ts', import.meta.url).pathname,
     },
   },
 });
