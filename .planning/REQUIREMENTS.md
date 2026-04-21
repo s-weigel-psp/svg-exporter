@@ -13,14 +13,17 @@ Requirements for initial release. Each maps to a roadmap phase.
 - [ ] **LOAD-02**: User can load an SVG via a file-picker button ("Open…" dialog)
 - [ ] **LOAD-03**: User can load an SVG by pasting raw markup into a textarea
 - [ ] **LOAD-04**: App remembers recently loaded SVGs and exposes them in a recent-files list (localStorage in browser; Tauri native store in desktop)
-- [ ] **LOAD-05**: App displays a clear error state when a file is not a valid SVG or cannot be parsed
+- [x] **LOAD-05
+**: App displays a clear error state when a file is not a valid SVG or cannot be parsed
 
 ### Preview
 
 - [ ] **PREV-01**: Animation preview renders in the top-left of the workspace with a reasonable margin around it
 - [ ] **PREV-02**: Preview is sized to respect the SVG's `viewBox` or intrinsic dimensions (aspect-preserving, fitted within its allotted area)
-- [ ] **PREV-03**: Preview includes a full timeline scrubber (draggable playhead, current-time readout, total-duration readout)
-- [ ] **PREV-04**: Preview includes play/pause and restart controls
+- [x] **PREV-03
+**: Preview includes a full timeline scrubber (draggable playhead, current-time readout, total-duration readout)
+- [x] **PREV-04
+**: Preview includes play/pause and restart controls
 - [ ] **PREV-05**: Preview updates live when the user changes a color customization (no manual refresh)
 - [ ] **PREV-06**: Preview honors the user's background selection (transparent/white/custom) visually via checkerboard or solid color underlay
 
@@ -108,7 +111,8 @@ Requirements for initial release. Each maps to a roadmap phase.
 
 - [ ] **UX-01**: App has a visible empty state on first load ("Drop an SVG here to start") with clear onboarding affordances
 - [ ] **UX-02**: App has a loading state during SVG parsing, frame rasterization, and encoding
-- [ ] **UX-03**: App has explicit error states with actionable messages for: invalid SVG, unsupported animation type, export failure, encoder unavailable
+- [x] **UX-03
+**: App has explicit error states with actionable messages for: invalid SVG, unsupported animation type, export failure, encoder unavailable
 - [ ] **UX-04**: App handles `prefers-reduced-motion` — preview does not auto-play by default when this is set
 - [ ] **UX-05**: All interactive controls are keyboard-operable; focus order follows visual order
 - [ ] **UX-06**: Color contrast meets WCAG 2.1 AA for the app's own UI (exporter chrome, not the user's SVG content)
