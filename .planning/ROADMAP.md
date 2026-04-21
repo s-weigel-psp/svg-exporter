@@ -54,10 +54,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — packages/pipeline init, ffmpeg deps install, public/ wasm assets, Wave 0 test stubs
-- [ ] 02-02-PLAN.md — packages/pipeline implementation: encoder-interface, resolution, ffmpeg-flags, core-loader, FfmpegWasmEncoder, recordAnimation
-- [ ] 02-03-PLAN.md — packages/ui: export-store (Zustand), useExport hook (full lifecycle orchestration)
-- [ ] 02-04-PLAN.md — ExportPanel component, App.tsx wiring, human verification checkpoint
+- [x] 02-01-PLAN.md — packages/pipeline init, ffmpeg deps install, public/ wasm assets, Wave 0 test stubs
+- [x] 02-02-PLAN.md — packages/pipeline implementation: encoder-interface, resolution, ffmpeg-flags, core-loader, FfmpegWasmEncoder, recordAnimation
+- [x] 02-03-PLAN.md — packages/ui: export-store (Zustand), useExport hook (full lifecycle orchestration)
+- [x] 02-04-PLAN.md — ExportPanel component, App.tsx wiring, human verification checkpoint
 
 ### Phase 3: Platform Adapter + Color Customization + Persistence
 **Goal**: With rasterization and encoding proven, design the `PlatformAdapter` interface against real usage (not speculation) and ship the product's single biggest differentiator: token-aware color customization. Persistence is routed through the adapter, not direct localStorage, so Tauri can swap in its native store later without touching callers.
@@ -139,7 +139,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Rasterize-Seek Spike | 4/4 | Complete | 2026-04-20 |
-| 2. Encoder Spike + Wasm MVP Export | 0/4 | Not started | - |
+| 2. Encoder Spike + Wasm MVP Export | 4/4 | Complete | 2026-04-21 |
 | 3. Platform Adapter + Color Customization + Persistence | 0/TBD | Not started | - |
 | 4. Export UX Surface + Tier-3 Fallback + Accessibility | 0/TBD | Not started | - |
 | 5. Tauri Desktop + Tier-1 Native ffmpeg | 0/TBD | Not started | - |
