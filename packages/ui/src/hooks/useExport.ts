@@ -118,6 +118,10 @@ export function useExport() {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
 
+      // WR-07: clear the controller before flipping to 'done' so the Export
+      // button re-enables with a null controller (a fast re-click then installs
+      // a fresh controller that the finally block cannot clobber).
+      setController(null);
       setStatus({ phase: 'done', blob, filename });
 
     } catch (err) {
