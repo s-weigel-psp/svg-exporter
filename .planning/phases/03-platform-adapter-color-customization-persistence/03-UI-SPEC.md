@@ -153,7 +153,7 @@ Reset affordance:
   ```
   Reset all colors? [Confirm] [Cancel]
   ```
-  Container: `flex items-center justify-end gap-2 py-2 text-xs text-gray-400`. `[Confirm]` = `bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-md min-h-[44px] text-xs font-semibold`. `[Cancel]` = `text-gray-400 hover:text-gray-100 px-3 py-1.5 rounded-md min-h-[44px] text-xs font-medium`. No modal — inline per CONTEXT.md D-10.
+  Container: `flex items-center justify-end gap-2 py-2 text-xs text-gray-400`. `[Confirm]` = `bg-sky-600 hover:bg-sky-500 text-white px-3 py-2 rounded-md min-h-[44px] text-xs font-semibold`. `[Cancel]` = `text-gray-400 hover:text-gray-100 px-3 py-2 rounded-md min-h-[44px] text-xs font-medium`. No modal — inline per CONTEXT.md D-10.
 - After confirming: customization edits cleared, adapter record deleted, toggle returns to resting state.
 
 ### AdvancedToggle
@@ -183,7 +183,7 @@ Layout (container `flex items-center justify-between gap-3 py-2 min-h-[44px]`):
   - `aria-label`: "Edit color for {tokenLabel}"
   - `aria-haspopup="dialog"` and `aria-expanded={isOpen}`
 - Label: `text-sm text-gray-100 flex-1 truncate font-medium`. Copy = token.label verbatim (e.g. `--brand`, `heading`, `path-3-fill`). For advanced tokens, the label gets a secondary tag after the text: ` advanced` in `text-xs text-gray-500`. `[assumed]` — needed only when Advanced is on and we want to distinguish visually in the flat list.
-- Hex input: `<input type="text" value={edits[id] ?? original} />` with class `w-24 bg-gray-800 border border-gray-700 rounded-md text-xs text-gray-100 px-2 py-1.5 font-mono tabular-nums focus-visible:ring-2 focus-visible:ring-sky-500 text-right`.
+- Hex input: `<input type="text" value={edits[id] ?? original} />` with class `w-24 bg-gray-800 border border-gray-700 rounded-md text-xs text-gray-100 px-2 py-2 font-mono tabular-nums focus-visible:ring-2 focus-visible:ring-sky-500 text-right`.
   - `aria-label`: "Hex value for {tokenLabel}"
   - Accepts `#RRGGBB` or `RRGGBB`; invalid entries revert on blur. Uses `react-colorful`'s `<HexColorInput>` with `prefixed` prop = `true`.
 
@@ -264,7 +264,7 @@ Duration   12.0s  ✎
 ```
 
 - Layout: the same `Row` label+control pattern — label `Duration`, control is a small inline chip.
-- Chip: `<button>` containing `{duration.toFixed(1)}s` + pencil icon. Class: `inline-flex items-center gap-1.5 text-sm text-gray-100 hover:text-sky-400 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 rounded px-2 py-1 min-h-[44px]`. Pencil icon: `<Pencil size={14} />` in `text-gray-400`. `aria-label="Edit export duration"`.
+- Chip: `<button>` containing `{duration.toFixed(1)}s` + pencil icon. Class: `inline-flex items-center gap-2 text-sm text-gray-100 hover:text-sky-400 focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 rounded px-2 py-1 min-h-[44px]`. Pencil icon: `<Pencil size={14} />` in `text-gray-400`. `aria-label="Edit export duration"`.
 - Amber warning icon inherited from Phase 1 Scrubber pattern when `duration.method === 'fallback'` — placed before the seconds value.
 
 Expanded state (clicked — three radio options visible inline, NO modal):
