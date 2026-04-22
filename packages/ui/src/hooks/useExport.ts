@@ -18,6 +18,18 @@ export function useExport() {
   const startExport = useCallback(async () => {
     if (project.status !== 'ready') return;
 
+    // CR-03: synchronous guard against double-start race. Read the store state
+    // before any await so a rapid second click cannot slip past between the
+    // project check and the first setStatus call.
+    const currentPhase = useExportStore.getState().status.phase;
+    if (
+      currentPhase !== 'idle' &&
+      currentPhase !== 'done' &&
+      currentPhase !== 'error'
+    ) {
+      return;
+    }
+
     // T-02-03-01: validateFps guard — invalid fps produces error state, never reaches encoder
     if (!validateFps(settings.fps)) {
       setStatus({ phase: 'error', message: 'Export failed — invalid frame rate.' });
