@@ -72,10 +72,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — (to be planned)
-- [ ] 03-02-PLAN.md — (to be planned)
-- [ ] 03-03-PLAN.md — (to be planned)
-- [ ] 03-04-PLAN.md — (to be planned)
+- [ ] 03-01-PLAN.md — Adapter + core package scaffolding with Wave 0 failing tests (types, stubs, test assertions)
+- [ ] 03-02-PLAN.md — Core (token-extractor, svg-normalize, svg-hash, customization-applier) + BrowserAdapter impl; Wave 0 GREEN
+- [ ] 03-03-PLAN.md — State layer: extend project/export stores, new hooks (useAdapter, useRecentFiles, useCustomizationsPersistence), extend useSvgLoader + useExport
+- [ ] 03-04-PLAN.md — UI components (CustomizationPanel, ColorTokenRow, ColorPickerPopover, AdvancedToggle, RecentFilesList, DurationOverrideRow, QuotaToast), App.tsx wiring, human verification
 **UI hint**: yes
 
 ### Phase 4: Export UX Surface + Tier-3 Fallback + Accessibility
