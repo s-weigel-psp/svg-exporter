@@ -212,7 +212,12 @@ export function ExportPanel() {
           </span>
         </button>
       ) : status.phase === 'loading-core' ? (
-        <div className="flex flex-col gap-2">
+        // WR-05: aria-live announces progress changes to screen readers.
+        <div
+          aria-live="polite"
+          aria-atomic="false"
+          className="flex flex-col gap-2"
+        >
           <div className="flex items-center gap-2">
             <Loader2 size={14} className="animate-spin text-sky-400" />
             <span className="text-xs font-medium text-gray-300">
@@ -232,7 +237,12 @@ export function ExportPanel() {
           </div>
         </div>
       ) : status.phase === 'rendering' || status.phase === 'encoding' ? (
-        <div className="flex flex-col gap-2">
+        // WR-05: aria-live announces progress changes to screen readers.
+        <div
+          aria-live="polite"
+          aria-atomic="false"
+          className="flex flex-col gap-2"
+        >
           <div className="w-full bg-gray-800 rounded-full overflow-hidden h-2">
             <div
               role="progressbar"
