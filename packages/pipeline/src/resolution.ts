@@ -1,7 +1,14 @@
 import type { ResolutionPreset } from './encoder-interface.js';
 
+// WR-03: round odd dimensions DOWN to match ffmpeg's `scale=trunc(iw/2)*2`
+// behaviour. Rounding up here would size the OffscreenCanvas 2px wider than
+// the encoded output, producing a black right-column / bottom-row artifact.
+// Minimum of 2 so a 1px input never degenerates to 0.
 export function enforceEvenDimensions(w: number, h: number): { width: number; height: number } {
-  return { width: Math.ceil(w / 2) * 2, height: Math.ceil(h / 2) * 2 };
+  return {
+    width: Math.max(2, Math.floor(w / 2) * 2),
+    height: Math.max(2, Math.floor(h / 2) * 2),
+  };
 }
 
 export function computeOutputDimensions(

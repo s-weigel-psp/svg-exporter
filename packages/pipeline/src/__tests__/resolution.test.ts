@@ -5,14 +5,19 @@ describe('enforceEvenDimensions', () => {
   it('returns same value when already even', () => {
     expect(enforceEvenDimensions(100, 200)).toEqual({ width: 100, height: 200 });
   });
-  it('rounds odd width up to next even', () => {
-    expect(enforceEvenDimensions(101, 200)).toEqual({ width: 102, height: 200 });
+  // WR-03: round DOWN to match ffmpeg `scale=trunc(iw/2)*2`; rounding up caused
+  // a 2px canvas/output mismatch that produced black right-column artifacts.
+  it('rounds odd width down to previous even', () => {
+    expect(enforceEvenDimensions(101, 200)).toEqual({ width: 100, height: 200 });
   });
-  it('rounds odd height up to next even', () => {
-    expect(enforceEvenDimensions(100, 201)).toEqual({ width: 100, height: 202 });
+  it('rounds odd height down to previous even', () => {
+    expect(enforceEvenDimensions(100, 201)).toEqual({ width: 100, height: 200 });
   });
-  it('rounds both odd dims up', () => {
-    expect(enforceEvenDimensions(501, 333)).toEqual({ width: 502, height: 334 });
+  it('rounds both odd dims down', () => {
+    expect(enforceEvenDimensions(501, 333)).toEqual({ width: 500, height: 332 });
+  });
+  it('clamps sub-2 inputs to 2 to avoid zero-sized canvas', () => {
+    expect(enforceEvenDimensions(1, 1)).toEqual({ width: 2, height: 2 });
   });
 });
 
