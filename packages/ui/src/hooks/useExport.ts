@@ -42,8 +42,11 @@ export function useExport() {
 
     const encoder = new FfmpegWasmEncoder();
 
-    // ETA tracking for encoding phase — mutated by onProgress callback closure
+    // ETA tracking for encoding phase — mutated by onProgress callback closure.
+    // WR-02: reset encodeStartTime when pct drops (exec() boundary for GIF's two
+    // passes) so pass-2 ETA is not inflated by pass-1 elapsed time.
     let encodeStartTime = 0;
+    let lastPct = -1;
 
     try {
       // Phase: loading-core — stream-fetch ffmpeg wasm with byte progress
@@ -73,8 +76,14 @@ export function useExport() {
         intrinsicSize,
         coreURLs,
         onProgress: (_phase: string, pct: number) => {
-          // T-02-03-03: encoding progress dispatched via ffmpeg.on('progress') listener
-          if (encodeStartTime === 0) encodeStartTime = Date.now();
+          // T-02-03-03: encoding progress dispatched via ffmpeg.on('progress') listener.
+          // WR-02: pct dropping below the last observed value indicates a new
+          // ffmpeg exec() pass (GIF pass 2) — reset the start time so ETA is
+          // measured against the current pass only.
+          if (encodeStartTime === 0 || pct < lastPct) {
+            encodeStartTime = Date.now();
+          }
+          lastPct = pct;
           const elapsed = (Date.now() - encodeStartTime) / 1000;
           const eta = pct >= 5 ? Math.round((elapsed / pct) * (100 - pct)) : 0;
           setStatus({ phase: 'encoding', pct, eta });
