@@ -83,7 +83,7 @@ export function DurationOverrideRow() {
                   if (!isNaN(n) && n > 0) setValue(n);
                 }}
                 aria-label="Duration in seconds"
-                className="w-20 bg-gray-800 border border-gray-700 rounded-md text-sm text-gray-100 px-2 py-1 text-right focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 disabled:opacity-50"
+                className="w-20 bg-gray-800 border border-gray-700 rounded-md text-sm text-gray-100 px-2 py-1 text-right focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 disabled:opacity-50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
             </label>
             <label className="text-sm text-gray-100 flex items-center gap-2">
@@ -109,7 +109,7 @@ export function DurationOverrideRow() {
                 }}
                 title={mode === 'loops' && value != null ? `${value} × ${baseDuration.toFixed(1)}s = ${(baseDuration * value).toFixed(1)}s` : undefined}
                 aria-label="Number of loops"
-                className="w-16 bg-gray-800 border border-gray-700 rounded-md text-sm text-gray-100 px-2 py-1 text-right focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 disabled:opacity-50"
+                className="w-16 bg-gray-800 border border-gray-700 rounded-md text-sm text-gray-100 px-2 py-1 text-right focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 disabled:opacity-50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
             </label>
             <button
