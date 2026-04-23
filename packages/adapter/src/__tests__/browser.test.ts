@@ -61,10 +61,60 @@ describe('BrowserAdapter.writeCustomizations / deleteCustomizations', () => {
 
 describe('BrowserAdapter.writeCustomizations QuotaExceeded LRU prune', () => {
   it('prunes 20 oldest entries + retries + emits quota-pruned event', async () => {
-    // Wave 2 owns: stub localStorage.setItem to throw QuotaExceededError once, then succeed.
-    // Assert a `svg-exporter:quota-pruned` CustomEvent fires and write succeeds on retry.
-    // Skeleton: placeholder expect — Wave 2 fleshes out the mock and assertions.
-    expect(true).toBe(false);
+    // Seed 25 customization records with staggered updatedAt timestamps
+    for (let i = 0; i < 25; i++) {
+      const h = `hash${String(i).padStart(4, '0')}`;
+      const rec: CustomizationRecord = {
+        version: 1,
+        tokens: {},
+        updatedAt: new Date(2026, 0, 1 + i).toISOString(), // increasing
+      };
+      localStorage.setItem(`svg-exporter:customizations:${h}`, JSON.stringify(rec));
+    }
+
+    // Capture the quota event
+    let quotaEventFired = false;
+    const listener = () => { quotaEventFired = true; };
+    window.addEventListener('svg-exporter:quota-pruned', listener);
+
+    // Monkey-patch localStorage.setItem to throw QuotaExceededError on the first call
+    // for the NEW key, then succeed on retry.
+    const realSetItem = Storage.prototype.setItem;
+    let throwCount = 0;
+    Storage.prototype.setItem = function(key: string, value: string) {
+      if (key === 'svg-exporter:customizations:NEW' && throwCount === 0) {
+        throwCount++;
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      }
+      return realSetItem.call(this, key, value);
+    };
+
+    try {
+      const a = new BrowserAdapter();
+      await a.writeCustomizations('NEW', {
+        version: 1,
+        tokens: { 'var:--x': '#123' },
+        updatedAt: new Date().toISOString(),
+      });
+
+      // Verify retry wrote the new key
+      const stored = localStorage.getItem('svg-exporter:customizations:NEW');
+      expect(stored).not.toBeNull();
+
+      // Verify 20 oldest were removed — only 5 originals + 1 new = 6 customization entries remain
+      let remaining = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k?.startsWith('svg-exporter:customizations:')) remaining++;
+      }
+      expect(remaining).toBe(6);
+
+      // Verify event fired
+      expect(quotaEventFired).toBe(true);
+    } finally {
+      Storage.prototype.setItem = realSetItem;
+      window.removeEventListener('svg-exporter:quota-pruned', listener);
+    }
   });
 });
 
