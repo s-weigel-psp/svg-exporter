@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 03-platform-adapter-color-customization-persistence
 source: 03-01-SUMMARY.md, 03-02-SUMMARY.md, 03-03-SUMMARY.md, 03-04-SUMMARY.md
 started: 2026-04-23T00:00:00Z
@@ -65,17 +65,28 @@ blocked: 0
   reason: "User reported: the color picker of the top color is not fully displayed but seems to transcend the top of the browser view"
   severity: major
   test: 2
-  root_cause: ""
-  artifacts: []
-  missing: []
-  debug_session: ""
+  root_cause: "ColorPickerPopover root div uses `absolute z-50 mt-2 right-0` with no `top` or `bottom`. Inside ColorTokenRow's `items-center` flex container, the browser resolves the absolute element's vertical static position at the flex cross-axis center — placing the popover ~78px above the row top. For the topmost row this clips above the viewport."
+  artifacts:
+    - path: "packages/ui/src/components/ColorPickerPopover.tsx"
+      issue: "Root div line 70: missing `top-full` — no top anchor causes upward overflow inside items-center flex container"
+    - path: "packages/ui/src/components/ColorTokenRow.tsx"
+      issue: "Line 19: `items-center` flex container is the context that drives the misalignment"
+  missing:
+    - "Add `top-full` to ColorPickerPopover root div className to anchor popover below the row"
+  debug_session: ".planning/debug/color-picker-popover-viewport-clip.md"
 
 - truth: "Number inputs in DurationOverrideRow have styled spinner buttons consistent with the dark UI theme"
   status: failed
   reason: "User reported: increment and decrement buttons look old, not styled as the rest of the page, seem out of place"
   severity: cosmetic
   test: 8
-  root_cause: ""
-  artifacts: []
-  missing: []
-  debug_session: ""
+  root_cause: "Both number inputs in DurationOverrideRow.tsx (lines 86 and 112) have no appearance suppression classes. Tailwind v4 Preflight does not globally suppress ::-webkit-inner-spin-button, so the browser renders native OS-chrome spinner arrows on the dark surface."
+  artifacts:
+    - path: "packages/ui/src/components/DurationOverrideRow.tsx"
+      issue: "Lines 86 and 112: number inputs missing `[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`"
+    - path: "apps/web/src/index.css"
+      issue: "No global Firefox reset for input[type=number] -moz-appearance"
+  missing:
+    - "Add `[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none` to both number inputs"
+    - "Add Firefox global reset to apps/web/src/index.css: `input[type='number'] { -moz-appearance: textfield; }`"
+  debug_session: ".planning/debug/duration-input-unstyled-spinners.md"
