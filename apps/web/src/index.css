@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
 /* Cross-workspace Tailwind v4 source scanning — covers packages/ui components */
-@source "../../packages/ui/src";
-@source "../../packages/core/src";
+@source "../../../packages/ui/src";
+@source "../../../packages/core/src";
+
+/* Suppress native number-input spinners in Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+}
