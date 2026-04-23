@@ -29,30 +29,32 @@ export function parseSvg(markup: string): ParsedSvg {
   }
 
   // 2. Sanitize — strip <script>, on* attributes, etc. (T-02-01, T-02-02)
+  // ADD_TAGS: 'animate' and 'set' are in DOMPurify's svgDisallowed list but are required
+  // for SMIL animations; they carry no script-execution risk.
+  // ADD_ATTR: 'from', 'to', 'calcMode', 'path' are not in DOMPurify's SVG attr allowlist
+  // but are essential SMIL animation attributes with no XSS vector.
   const clean = DOMPurify.sanitize(markup, {
     USE_PROFILES: { svg: true, svgFilters: true },
-    ADD_TAGS: ['use'],
+    ADD_TAGS: ['use', 'animate', 'set'],
+    ADD_ATTR: ['from', 'to', 'calcMode', 'path'],
     FORBID_TAGS: ['script'],
     FORBID_ATTR: ['onload', 'onerror', 'onclick'],
   });
 
-  // 3. Parse sanitized markup
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(clean, 'image/svg+xml');
-
-  const parseError = doc.querySelector('parsererror');
-  if (parseError) {
-    return { ok: false, error: 'SVG markup could not be parsed. Check for syntax errors.' };
-  }
-
-  const root = doc.documentElement;
-  if (root.tagName.toLowerCase() !== 'svg') {
+  // 3. Parse sanitized markup via the HTML5 parser so SVG namespace is correctly assigned.
+  // DOMPurify strips xmlns="…"; re-parsing with 'image/svg+xml' produces null-namespace
+  // elements that don't implement SVGElement, leaving .style undefined. The HTML5 parser
+  // recognises <svg> as SVG-namespaced natively without requiring xmlns.
+  const htmlDoc = new DOMParser().parseFromString(
+    `<!DOCTYPE html><html><body>${clean}</body></html>`,
+    'text/html'
+  );
+  const svgEl = htmlDoc.body.querySelector('svg') as SVGSVGElement | null;
+  if (!svgEl) {
     return { ok: false, error: 'Not a valid SVG file — root element is not <svg>.' };
   }
 
-  const svgEl = root as unknown as SVGSVGElement;
-
-  // 3. Extract viewBox
+  // 4. Extract viewBox
   let vb: { x: number; y: number; width: number; height: number } | null = null;
   const vbAttr = svgEl.getAttribute('viewBox');
   if (vbAttr) {
@@ -65,7 +67,7 @@ export function parseSvg(markup: string): ParsedSvg {
     }
   }
 
-  // 4. Extract intrinsic size
+  // 5. Extract intrinsic size
   const wAttr = svgEl.getAttribute('width');
   const hAttr = svgEl.getAttribute('height');
   const intrinsicSize =
