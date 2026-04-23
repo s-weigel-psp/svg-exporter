@@ -8,5 +8,10 @@
  * (birthday bound ~2e-11 at 10k entries).
  */
 export async function hashSvgMarkup(normalized: string): Promise<string> {
-  throw new Error('hashSvgMarkup: not implemented — Wave 2 task 02');
+  const bytes = new TextEncoder().encode(normalized);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 16);
 }
