@@ -67,7 +67,7 @@ export function ColorPickerPopover({
       ref={popoverRef}
       role="dialog"
       aria-label={`Edit color for ${tokenLabel}`}
-      className="absolute z-50 mt-2 right-0 bg-gray-900 border border-gray-800 rounded-md shadow-xl p-3"
+      className="absolute top-full z-50 mt-2 right-0 bg-gray-900 border border-gray-800 rounded-md shadow-xl p-3"
     >
       <HexColorPicker color={color} onChange={onChange} />
       <div className="flex items-center gap-2 mt-3">
