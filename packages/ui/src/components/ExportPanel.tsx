@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Download, Loader2 } from 'lucide-react';
+import { DurationOverrideRow } from './DurationOverrideRow.js';
 import { useExportStore } from '../state/export-store.js';
 import { useProjectStore } from '../state/project-store.js';
 import { useExport } from '../hooks/useExport.js';
@@ -155,6 +156,9 @@ export function ExportPanel() {
           <span className="text-xs text-gray-400">fps</span>
         </div>
       </Row>
+
+      {/* Duration override */}
+      <DurationOverrideRow />
 
       {/* Divider */}
       <div className="border-t border-gray-800 my-2" />

@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, type ReactNode } from 'react';
 import { Upload, Loader2 } from 'lucide-react';
+import { RecentFilesList } from './RecentFilesList.js';
 import { useProjectStore } from '../state/project-store.js';
 
 interface DropZoneProps {
@@ -136,6 +137,7 @@ export function DropZone({ onLoad, children }: DropZoneProps) {
           >
             Open SVG…
           </button>
+          <RecentFilesList />
           {children}
         </div>
       )}
