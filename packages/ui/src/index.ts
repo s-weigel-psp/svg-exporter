@@ -13,3 +13,9 @@ export * from './components/Preview.js';
 export * from './components/Scrubber.js';
 export * from './components/PasteArea.js';
 export { ExportPanel } from './components/ExportPanel.js';
+export { CustomizationPanel } from './components/CustomizationPanel.js';
+export { ColorTokenRow } from './components/ColorTokenRow.js';
+export { ColorPickerPopover } from './components/ColorPickerPopover.js';
+export { AdvancedToggle } from './components/AdvancedToggle.js';
+export { QuotaToast } from './components/QuotaToast.js';
+// RecentFilesList + DurationOverrideRow added in Task 2
