@@ -13,22 +13,54 @@ export interface RecordParams {
   onRenderProgress: (framesDone: number, framesTotal: number) => void;
 }
 
+/** Parse a simple SMIL time value ("0", "1s", "500ms", "1.5") → seconds.
+ * Returns null for non-simple values (syncbase, event, "indefinite"). */
+export function parseSimpleBeginTime(val: string | null): number | null {
+  if (val === null || val === '') return 0;
+  const t = val.trim();
+  if (t === '0') return 0;
+  const ms = t.match(/^([\d.]+)ms$/);
+  if (ms) return parseFloat(ms[1]!) / 1000;
+  const s = t.match(/^([\d.]+)s?$/);
+  if (s) return parseFloat(s[1]!);
+  return null;
+}
+
 /**
- * Strip <script> elements and on* event-handler attributes from an SVG clone
- * before serialization to prevent XSS via data URI + img.decode() execution.
- * Operates on a clone so the live preview element is never mutated.
+ * Clone the SVG, strip scripts, then offset every animation element's begin
+ * time by -frameTime so the <img> renders at the correct animation frame when
+ * first decoded by img.decode().
+ *
+ * SMIL allows negative begin values: begin="-0.5s" on a dur="2s" indefinite
+ * animation renders the animation at the 0.5s mark. This is the correct way
+ * to snapshot SMIL at arbitrary frame times without rasterizing the live DOM.
+ *
+ * Non-simple begin values (event-based, syncbase, "indefinite") are left
+ * unchanged as a safe fallback.
  */
-function stripScripts(svgEl: SVGSVGElement): SVGSVGElement {
+export function serializeAtTime(svgEl: SVGSVGElement, frameTime: number): string {
   const clone = svgEl.cloneNode(true) as SVGSVGElement;
-  // Remove <script> elements
+
+  // Strip scripts and on* handlers (security — T-03-06-01)
   clone.querySelectorAll('script').forEach(s => s.remove());
-  // Remove on* event handler attributes from all elements
   clone.querySelectorAll('*').forEach(el => {
     for (const attr of [...el.attributes]) {
       if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
     }
   });
-  return clone;
+
+  // Offset begin times on all animation elements
+  clone
+    .querySelectorAll('animate, animateTransform, animateMotion, set, animateColor')
+    .forEach(animEl => {
+      const beginSeconds = parseSimpleBeginTime(animEl.getAttribute('begin'));
+      if (beginSeconds !== null) {
+        animEl.setAttribute('begin', `${beginSeconds - frameTime}s`);
+      }
+      // Non-simple begin (event-based, syncbase) — leave unchanged as safe fallback
+    });
+
+  return new XMLSerializer().serializeToString(clone);
 }
 
 export async function recordAnimation(params: RecordParams): Promise<Uint8Array> {
@@ -57,9 +89,9 @@ export async function recordAnimation(params: RecordParams): Promise<Uint8Array>
     signal.throwIfAborted(); // check after rAF yield — abort during frame yield is now caught
 
     // Serialize + rasterize on main thread.
-    // Clone and strip scripts/event-handlers before serialization (CR-01 XSS fix).
-    const sanitized = stripScripts(svgEl);
-    const serialized = new XMLSerializer().serializeToString(sanitized);
+    // serializeAtTime clones the SVG, strips scripts/on* handlers (CR-01 XSS fix),
+    // and offsets animation begin times so img.decode() captures the correct frame.
+    const serialized = serializeAtTime(svgEl, t);
     const dataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(serialized)}`;
     const img = new Image();
     img.src = dataUri;
