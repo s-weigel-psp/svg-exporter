@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
-    "dev": "pnpm --filter apps/web dev",
+    "dev": "pnpm --filter @svg-exporter/web dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test --run",
     "lint": "eslint .",
