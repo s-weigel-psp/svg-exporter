@@ -18,4 +18,5 @@ export { ColorTokenRow } from './components/ColorTokenRow.js';
 export { ColorPickerPopover } from './components/ColorPickerPopover.js';
 export { AdvancedToggle } from './components/AdvancedToggle.js';
 export { QuotaToast } from './components/QuotaToast.js';
-// RecentFilesList + DurationOverrideRow added in Task 2
+export { RecentFilesList } from './components/RecentFilesList.js';
+export { DurationOverrideRow } from './components/DurationOverrideRow.js';
