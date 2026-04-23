@@ -29,14 +29,16 @@ export function parseSvg(markup: string): ParsedSvg {
   }
 
   // 2. Sanitize — strip <script>, on* attributes, etc. (T-02-01, T-02-02)
-  // ADD_TAGS: 'animate' and 'set' are in DOMPurify's svgDisallowed list but are required
-  // for SMIL animations; they carry no script-execution risk.
-  // ADD_ATTR: 'from', 'to', 'calcMode', 'path' are not in DOMPurify's SVG attr allowlist
-  // but are essential SMIL animation attributes with no XSS vector.
+  // ADD_TAGS: 'animate', 'animateTransform', 'animateMotion', and 'set' are in DOMPurify's
+  // svgDisallowed list but are required for SMIL animations; they carry no script-execution risk.
+  // ADD_ATTR: The full set of SMIL animation attributes needed to preserve keyframe data.
+  // 'from', 'to', 'calcMode', 'path', 'values', 'keyTimes', 'keySplines', 'by', 'additive',
+  // 'accumulate', 'rotate', 'keyPoints' are not in DOMPurify's SVG attr allowlist by default
+  // but are essential SMIL animation attributes with no XSS vector. (T-03-06-03)
   const clean = DOMPurify.sanitize(markup, {
     USE_PROFILES: { svg: true, svgFilters: true },
-    ADD_TAGS: ['use', 'animate', 'set'],
-    ADD_ATTR: ['from', 'to', 'calcMode', 'path'],
+    ADD_TAGS: ['use', 'animate', 'animateTransform', 'animateMotion', 'set'],
+    ADD_ATTR: ['from', 'to', 'calcMode', 'path', 'values', 'keyTimes', 'keySplines', 'by', 'additive', 'accumulate', 'rotate', 'keyPoints'],
     FORBID_TAGS: ['script'],
     FORBID_ATTR: ['onload', 'onerror', 'onclick'],
   });

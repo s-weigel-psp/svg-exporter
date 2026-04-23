@@ -70,4 +70,39 @@ describe('parseSvg', () => {
     expect(set?.getAttribute('calcMode')).toBe('discrete');
     expect(set?.getAttribute('to')).toBe('0.5');
   });
+
+  it('preserves <animate values> and keyTimes attrs after DOMPurify sanitization', () => {
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="20">
+      <animate attributeName="r"
+               values="20;40;20"
+               keyTimes="0;0.5;1"
+               dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`;
+    const result = parseSvg(markup);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const anim = result.svgEl.querySelector('animate');
+    expect(anim).not.toBeNull();
+    expect(anim?.getAttribute('values')).toBe('20;40;20');
+    expect(anim?.getAttribute('keyTimes')).toBe('0;0.5;1');
+  });
+
+  it('preserves <animateTransform> element after DOMPurify sanitization', () => {
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg">
+    <rect width="50" height="50">
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0 25 25" to="360 25 25"
+                        dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </svg>`;
+    const result = parseSvg(markup);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const animT = result.svgEl.querySelector('animateTransform');
+    expect(animT).not.toBeNull();
+    expect(animT?.getAttribute('type')).toBe('rotate');
+    expect(animT?.getAttribute('from')).toBe('0 25 25');
+  });
 });
