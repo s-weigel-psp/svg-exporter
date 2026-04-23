@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { DurationResult, ResourceWarning } from '@svg-exporter/core';
+import type { DurationResult, ResourceWarning, TokenSet } from '@svg-exporter/core';
 
 export type ProjectState =
   | { status: 'empty' }
@@ -13,6 +13,8 @@ export type ProjectState =
       duration: DurationResult;
       resourceWarnings: ResourceWarning[];
       sourceName?: string;
+      tokens: TokenSet;
+      hash: string;
     };
 
 interface ProjectStore {

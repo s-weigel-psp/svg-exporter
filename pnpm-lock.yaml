@@ -125,6 +125,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@svg-exporter/adapter':
+        specifier: workspace:*
+        version: link:../adapter
       '@svg-exporter/core':
         specifier: workspace:*
         version: link:../core

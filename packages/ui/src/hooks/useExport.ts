@@ -63,8 +63,17 @@ export function useExport() {
       const viewBoxDims = viewBox ? { width: viewBox.width, height: viewBox.height } : null;
       const outputDims = computeOutputDimensions(viewBoxDims, intrinsicSize, settings.resolution);
 
+      // Honor durationOverride (D-21): auto → detected duration, seconds → value,
+      // loops → base * value. null or non-positive value falls back to auto.
+      const baseDuration = duration.duration;
+      const { mode, value } = settings.durationOverride;
+      const finalDuration =
+        mode === 'seconds' && value != null && value > 0 ? value
+        : mode === 'loops' && value != null && value > 0 ? baseDuration * value
+        : baseDuration;
+
       // Phase: rendering — dispatch initial progress before frame loop starts
-      const totalFrames = Math.ceil(duration.duration * settings.fps);
+      const totalFrames = Math.ceil(finalDuration * settings.fps);
       setStatus({ phase: 'rendering', framesDone: 0, framesTotal: totalFrames });
 
       // Init encoder with ETA-aware onProgress callback closed over encodeStartTime
@@ -96,7 +105,7 @@ export function useExport() {
         svgEl: project.svgEl,
         encoder,
         fps: settings.fps,
-        duration: duration.duration,
+        duration: finalDuration,
         outputDims: verifiedDims,
         signal: controller.signal,
         onRenderProgress: (framesDone, framesTotal) => {
