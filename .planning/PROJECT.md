@@ -30,6 +30,31 @@ A user can drop an animated SVG into the app, tweak its colors, and walk away wi
 **Rasterization (Phase 1 — Existential Gate)**
 - [x] Frame-accurate SMIL seek: pauseAnimations → setCurrentTime → rAF → rasterize — Validated in Phase 01 (Chrome confirmed; Firefox/Safari pending human cross-browser test)
 
+**Color customization (Phase 3)**
+- [x] Default tier: CSS custom properties and named CSS classes extracted as editable tokens — Validated in Phase 03
+- [x] Advanced tier: inline attrs and hardcoded hex addressed by structural paths — Validated in Phase 03
+- [x] var-consumer dedup: class consuming a CSS var exposes only the var — Validated in Phase 03
+- [x] Live preview reflects color customizations — Validated in Phase 03
+- [x] Advanced toggle shows/hides based on whether advanced tokens exist — Validated in Phase 03
+
+**Persistence (Phase 3)**
+- [x] Customizations persist to localStorage keyed by SVG content hash — Validated in Phase 03
+- [x] Reopening same SVG restores edits — Validated in Phase 03
+- [x] Quota handling: LRU prune + retry on QuotaExceededError — Validated in Phase 03
+- [x] Reset confirmation flow clears customizations — Validated in Phase 03
+
+**Export — duration override (Phase 3)**
+- [x] User can override auto-detected duration (loop N times, force N seconds) — Validated in Phase 03
+
+**Platform adapter (Phase 3)**
+- [x] PlatformAdapter interface in packages/adapter; BrowserAdapter implemented — Validated in Phase 03
+- [x] No @tauri-apps imports outside packages/adapter — Validated in Phase 03
+- [x] Recent files list via adapter — Validated in Phase 03
+
+**Export — animated video (Phase 3 fix)**
+- [x] All SMIL animation attributes preserved through DOMPurify (values, keyTimes, etc.) — Validated in Phase 03
+- [x] begin-offset serialization: each frame serialized with begin shifted by -t so img.decode() captures correct frame — Validated in Phase 03
+
 ### Active
 
 <!-- Current scope. Building toward these. All hypotheses until shipped. -->
@@ -148,4 +173,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-21 after Phase 01 completion*
+*Last updated: 2026-04-23 after Phase 03 completion*
