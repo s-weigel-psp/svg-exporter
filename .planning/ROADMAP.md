@@ -72,7 +72,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Adapter + core package scaffolding with Wave 0 failing tests (types, stubs, test assertions)
+- [x] 03-01-PLAN.md — Adapter + core package scaffolding with Wave 0 failing tests (types, stubs, test assertions)
 - [ ] 03-02-PLAN.md — Core (token-extractor, svg-normalize, svg-hash, customization-applier) + BrowserAdapter impl; Wave 0 GREEN
 - [ ] 03-03-PLAN.md — State layer: extend project/export stores, new hooks (useAdapter, useRecentFiles, useCustomizationsPersistence), extend useSvgLoader + useExport
 - [ ] 03-04-PLAN.md — UI components (CustomizationPanel, ColorTokenRow, ColorPickerPopover, AdvancedToggle, RecentFilesList, DurationOverrideRow, QuotaToast), App.tsx wiring, human verification
@@ -140,7 +140,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Foundation + Rasterize-Seek Spike | 4/4 | Complete | 2026-04-20 |
 | 2. Encoder Spike + Wasm MVP Export | 4/4 | Complete | 2026-04-21 |
-| 3. Platform Adapter + Color Customization + Persistence | 0/TBD | Not started | - |
+| 3. Platform Adapter + Color Customization + Persistence | 1/4 | In Progress | - |
 | 4. Export UX Surface + Tier-3 Fallback + Accessibility | 0/TBD | Not started | - |
 | 5. Tauri Desktop + Tier-1 Native ffmpeg | 0/TBD | Not started | - |
 | 6. Deployment, Privacy Review, Launch Hardening | 0/TBD | Not started | - |
