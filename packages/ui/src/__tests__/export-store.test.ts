@@ -5,7 +5,7 @@ beforeEach(() => {
   // Reset store to initial state between tests
   useExportStore.setState({
     status: { phase: 'idle' },
-    settings: { format: 'mp4', resolution: 'native', fps: 30, filename: 'export' },
+    settings: { format: 'mp4', resolution: 'native', fps: 30, filename: 'export', durationOverride: { mode: 'auto', value: null } },
     controller: null,
   });
 });
@@ -62,5 +62,17 @@ describe('export-store', () => {
     expect(settings.format).toBe('mp4');
     expect(settings.fps).toBe(30);
     expect(settings.resolution).toBe('native');
+  });
+
+  it('default durationOverride is auto mode with null value', () => {
+    const { settings } = useExportStore.getState();
+    expect(settings.durationOverride).toEqual({ mode: 'auto', value: null });
+  });
+
+  it('updateSettings merges durationOverride', () => {
+    useExportStore.getState().updateSettings({ durationOverride: { mode: 'seconds', value: 10 } });
+    const { settings } = useExportStore.getState();
+    expect(settings.durationOverride).toEqual({ mode: 'seconds', value: 10 });
+    expect(settings.format).toBe('mp4'); // unchanged
   });
 });

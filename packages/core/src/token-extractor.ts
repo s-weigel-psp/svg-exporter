@@ -282,12 +282,12 @@ function buildPositionalSelector(el: Element, svgRoot: SVGSVGElement): string {
 
   while (current && current !== svgRoot) {
     const tag = current.tagName.toLowerCase();
-    const parent = current.parentElement;
+    const parent: Element | null = current.parentElement;
     if (!parent) break;
 
     // Count siblings of the same tag name before this element (1-based)
     let nth = 1;
-    for (const sibling of Array.from(parent.children)) {
+    for (const sibling of Array.from<Element>(parent.children)) {
       if (sibling === current) break;
       if (sibling.tagName.toLowerCase() === tag) nth++;
     }

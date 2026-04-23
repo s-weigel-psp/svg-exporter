@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@svg-exporter/adapter": "workspace:*",
     "@svg-exporter/core": "workspace:*",
     "@svg-exporter/pipeline": "workspace:*",
     "dompurify": "3.4.0",
